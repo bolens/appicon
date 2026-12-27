@@ -38,12 +38,10 @@ steps:
   - for pkg in $(go list ./...); do GOOS=windows GOARCH=amd64 go test -c -o /dev/null "$pkg"; done
   - bash scripts/ci/build-packaging.sh
 - name: source-and-workflow-policy
-  image: node:26-trixie@sha256:6d2c7d5d074bf72f81ddc252b4fbb5d625bc028eeda49cb4b8c2ff8eda1ee617
+  image: harbor.local:5443/homelab/woodpecker-policy26@sha256:8a9f360a3fcf1db3dd471808a23b3b098a92d520cfe999c127e9581b2b9e871f
   commands:
   - |-
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update
-    apt-get install -y --no-install-recommends python3 python3-venv git curl shellcheck ca-certificates
   - bash scripts/ci/woodpecker-lint.sh
   - npm ci --ignore-scripts
   - bash scripts/ci/check-markdownlint.sh
