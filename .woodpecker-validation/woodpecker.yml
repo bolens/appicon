@@ -18,7 +18,7 @@ when:
   - cron
 steps:
 - name: verify
-  image: golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0
+  image: golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
   environment:
     GOMAXPROCS: '2'
     GOFLAGS: -p=2
@@ -75,7 +75,7 @@ steps:
   - python3 -m unittest discover -s scripts/ci -p test_extract_lychee.py
   - bash scripts/ci/woodpecker-build-site.sh
 - name: nightly-live-smoke
-  image: golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0
+  image: golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
   when:
     event: cron
     cron: nightly-svgl
@@ -87,7 +87,7 @@ steps:
   - make build
   - bash scripts/ci/nightly-svgl-smoke.sh
 - name: release-build
-  image: golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0
+  image: golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
   environment:
     GOMAXPROCS: '2'
     GOFLAGS: -p=2
