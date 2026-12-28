@@ -8,7 +8,7 @@
 
 ### Security
 
-- CI, release builds, Nix source packages and development shells use Go 1.26.11 with the net/http fix for CVE-2026-97054.
+- CI, release builds, Nix source packages and development shells use Go 1.26.12 with fixes for CVE-2026-97054, GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 
 ### Added
 

@@ -25,7 +25,7 @@ Intel macOS alongside ARM macOS and both Linux architectures. Nixpkgs 26.11
 review the supported platforms before moving to a newer series.
 
 Source packages and both development shells share the reviewed compiler in
-[`go.nix`](go.nix). It applies Go 1.26.11 and its verified upstream source hash
+[`go.nix`](go.nix). It applies Go 1.26.12 and its verified upstream source hash
 to the locked Darwin-compatible nixpkgs compiler, whose maintained series still
 ships Go 1.26.10. Update this shared pin together with the native and hosted CI
 compilers when applying security fixes, then build and check the source
